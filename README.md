@@ -95,6 +95,10 @@ Purchase at **https://buy.polar.sh/polar_cl_9UhTf0DmS7HNOchOfhWAJkcVQmuVO1mhIspD
 - Diagnostics and exports never include secret values, but an exported report does include workspace-relative file names and variable names.
 - No support SLA, guaranteed updates, or fitness-for-purpose guarantee is included with a purchase.
 
+## Other independent tools
+
+Other independent tools by the same author are listed on the [project storefront](https://drrtw2000-coder.github.io/nonpagebench-store/). Two public preview pages are also available: [Workflow Vault preview](https://drrtw2000-coder.github.io/workflow-vault-preview/) and [Local Trade Quote preview](https://drrtw2000-coder.github.io/local-trade-quote-preview/). These tools are separate from Env Guard; see those pages for their current features and availability. Some listings may be pending purchase or not yet available for sale.
+
 ## Support and license
 
 - **Support:** https://github.com/drrtw2000-coder/env-guard/issues — best-effort replies. Do not send real `.env` values in support requests.
