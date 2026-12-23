@@ -1,0 +1,170 @@
+{
+  "name": "env-guard",
+  "displayName": "Env Guard",
+  "description": "Catch committed .env files, leaked secret values, and .env.example drift in your workspace.",
+  "version": "0.1.0",
+  "publisher": "drrtw2000-coder",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "env",
+    "dotenv",
+    "secrets",
+    "gitignore",
+    "security",
+    "linter"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:envGuard.scan",
+    "onCommand:envGuard.showReport",
+    "onCommand:envGuard.licenseStatus",
+    "onCommand:envGuard.pro.exportReport",
+    "onCommand:envGuard.pro.generateExample"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "envGuard.scan",
+        "title": "Env Guard: Scan Workspace for .env Issues"
+      },
+      {
+        "command": "envGuard.showReport",
+        "title": "Env Guard: Show Last Report"
+      },
+      {
+        "command": "envGuard.licenseStatus",
+        "title": "Env Guard: Show License Status"
+      },
+      {
+        "command": "envGuard.pro.exportReport",
+        "title": "Env Guard Pro: Export Report (Markdown or JSON)"
+      },
+      {
+        "command": "envGuard.pro.generateExample",
+        "title": "Env Guard Pro: Generate .env.example From a .env File"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "envGuard.scan",
+          "when": "true"
+        },
+        {
+          "command": "envGuard.showReport",
+          "when": "true"
+        },
+        {
+          "command": "envGuard.licenseStatus",
+          "when": "true"
+        },
+        {
+          "command": "envGuard.pro.exportReport",
+          "when": "true"
+        },
+        {
+          "command": "envGuard.pro.generateExample",
+          "when": "true"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Env Guard",
+      "properties": {
+        "envGuard.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Rescan when a .env* or .gitignore file is saved."
+        },
+        "envGuard.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "node_modules",
+            ".git",
+            "dist",
+            "build",
+            "coverage",
+            "out",
+            "vendor",
+            ".venv",
+            "venv",
+            "__pycache__",
+            ".next",
+            ".nuxt",
+            ".cache"
+          ],
+          "description": "Directory names skipped while walking the workspace (case-insensitive). .git is always skipped."
+        },
+        "envGuard.pro.licenseKey": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Env Guard Pro license key in `EG1.<payload>.<signature>` format. Free scanning, diagnostics, and the status bar work without a key. A valid key unlocks report export, `.env.example` generation, custom patterns, and ignored variable names. Keys are verified offline; free features never require a key. See the extension README for Pro details."
+        },
+        "envGuard.pro.customPatterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Rule name shown in diagnostics."
+              },
+              "pattern": {
+                "type": "string",
+                "description": "JavaScript regular expression tested against variable values."
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "error",
+                  "warning",
+                  "info"
+                ],
+                "default": "warning",
+                "description": "Severity used for matches."
+              }
+            }
+          },
+          "default": [],
+          "markdownDescription": "**Pro only.** Extra regular expressions tested against every non-empty `.env` value. Ignored unless a valid Pro license key is active. Invalid expressions are skipped and reported as configuration warnings. Example: `{ \"name\": \"internal-token\", \"pattern\": \"int_[a-z0-9]{24}\", \"severity\": \"error\" }`."
+        },
+        "envGuard.pro.ignoreKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "**Pro only.** Variable names skipped by secret checks, for example `PUBLIC_*` or `NEXT_PUBLIC_API_URL`. Ignored unless a valid Pro license key is active."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "node scripts/package.mjs",
+    "scan": "node lib/cli.js scan ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drrtw2000-coder/env-guard"
+  },
+  "bugs": {
+    "url": "https://github.com/drrtw2000-coder/env-guard/issues"
+  },
+  "homepage": "https://github.com/drrtw2000-coder/env-guard#readme"
+}
